@@ -29,13 +29,14 @@ Por não haver conexão com API ou banco de dados externo, todo o estado da apli
 
 ## Telas do projeto
 
-Adicione seus prints em uma pasta (ex.: `docs/screenshots/`) e substitua os caminhos abaixo:
-
-* **Página inicial:** `![Página inicial](./docs/screenshots/home.png)`
-* **Escolha de setores e ingressos:** `![Detalhes do show](./docs/screenshots/show-detalhes.png)`
-* **Carrinho:** `![Carrinho de compras](./docs/screenshots/carrinho.png)`
-* **Dados da compra:** `![Dados da compra](./docs/screenshots/checkout.png)`
-* **Meus pedidos:** `![Meus pedidos](./docs/screenshots/pedidos.png)`
+* **Página inicial:** `![Página inicial](./docs/screenshots/home.jpeg)`
+* **Escolha de setores e ingressos:** `![Detalhes do show]`
+* `(./docs/screenshots/show-haneul.jpeg)`
+* `(./docs/screenshots/show-marevermela.jpeg)`
+* `(./docs/screenshots/show-oslunares.jpeg)`
+* **Carrinho:** `![Carrinho de compras](./docs/screenshots/carrinho.jpeg)`
+* **Dados da compra:** `![Dados da compra](./docs/screenshots/checkout.jpeg)`
+* **Meus pedidos:** `![Meus pedidos](./docs/screenshots/pedidos.jpeg)`
 
 ---
 
@@ -60,4 +61,26 @@ Adicione seus prints em uma pasta (ex.: `docs/screenshots/`) e substitua os cami
 
 1. Clone o repositório:
    ```bash
-   git clone [https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)
+   git clone [https://github.com/PATR1NE/BorahaeTickets.git] (https://github.com/PATR1NE/BorahaeTickets.git)
+1. Acesse a pasta do projeto:
+
+   `cd SEU-REPOSITORIO`
+
+2. Instale as dependências:
+   `npm install`
+
+3. Inicie o servidor de desenvolvimento:
+   `npm run dev`
+
+4. Abra http://localhost:3000 no navegador.
+
+## Outros comandos úteis
+
+# Gerar build de produção
+   `npm run build`
+
+# Rodar o build de produção localmente
+   `npm run start`
+
+# Verificar problemas de lint
+   `npm run lint`
