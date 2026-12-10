@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BorahaeTickets
 
-## Getting Started
+Protótipo de aplicação web (SPA) para visualização de shows e reserva de ingressos, desenvolvido com **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** e **Lucide React**.
 
-First, run the development server:
+🔗 **Deploy na Vercel:** [https://borahae-tickets.vercel.app/](https://borahae-tickets.vercel.app/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Sobre o projeto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+O **BorahaeTickets** simula o fluxo completo de compra de ingressos de shows: navegação pelos eventos disponíveis, escolha de setor, tipo de ingresso (*Inteira* ou *Meia*) e quantidade, gerenciamento do carrinho, preenchimento dos dados da compra e consulta do histórico de pedidos.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Por não haver conexão com API ou banco de dados externo, todo o estado da aplicação — contas, sessão ativa, carrinho e pedidos confirmados — é salvo no **`localStorage`** do navegador. Cada item do carrinho e cada pedido é vinculado ao `userId` da conta autenticada, garantindo que cada usuário veja apenas os próprios dados mesmo em ambiente local.
 
-## Learn More
+> **Nota:** os eventos, datas, locais e valores exibidos são fictícios para fins de prototipagem.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Funcionalidades
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* **Vitrine de shows (`/`):** banner carrossel com rotação automática e listagem em cards dos shows disponíveis (*HANEUL*, *Maré Vermelha* e *Os Lunares*).
+* **Detalhes e reserva (`/shows/[id]`):** seleção de setor, tipo (*Inteira* ou *Meia*), quantidade e cálculo de subtotal, respeitando o limite máximo de **4 ingressos por CPF** (somando pedidos já confirmados e itens no carrinho).
+* **Autenticação (`/login`):** abas de **Entrar** e **Criar conta**, com validação de CPF (11 dígitos) e regras de senha (mínimo de 8 caracteres, letra maiúscula, letra minúscula, número e caractere especial).
+* **Carrinho (`/cart`):** rota protegida por login que lista os ingressos da conta, permite remover itens, calcula a **taxa de serviço de 10%** e leva ao checkout.
+* **Dados da compra (`/checkout`):** formulário com nome, CPF, e-mail, telefone, escolha de forma de pagamento (*Pix*, *Cartão de crédito* ou *Boleto*), documento de meia-entrada (incluindo *Não aplicável*) e aceite de termos.
+* **Meus pedidos (`/pedidos`):** exibe os pedidos confirmados da conta logada com código, data, forma de pagamento, status, itens e valor total pago.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Telas do projeto
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Adicione seus prints em uma pasta (ex.: `docs/screenshots/`) e substitua os caminhos abaixo:
+
+* **Página inicial:** `![Página inicial](./docs/screenshots/home.png)`
+* **Escolha de setores e ingressos:** `![Detalhes do show](./docs/screenshots/show-detalhes.png)`
+* **Carrinho:** `![Carrinho de compras](./docs/screenshots/carrinho.png)`
+* **Dados da compra:** `![Dados da compra](./docs/screenshots/checkout.png)`
+* **Meus pedidos:** `![Meus pedidos](./docs/screenshots/pedidos.png)`
+
+---
+
+## Tecnologias utilizadas
+
+* **Next.js** (App Router)
+* **React**
+* **TypeScript**
+* **Tailwind CSS**
+* **Lucide React** (ícones SVG)
+
+---
+
+## Como executar localmente
+
+### Pré-requisitos
+
+* **Node.js** (v20 ou superior recomendado)
+* **npm**
+
+### Passo a passo
+
+1. Clone o repositório:
+   ```bash
+   git clone [https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)
